@@ -1,0 +1,111 @@
+{
+  "info": {
+    "name": "AutoLoc - Requetes metier",
+    "description": "Requetes keyword et JPQL exposees par l'API AutoLoc.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Contrats par nom et prenom du client",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/requetes/contrats/client?nom=Ben%20Ali&prenom=Sami",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "requetes", "contrats", "client"],
+          "query": [
+            {"key": "nom", "value": "Ben Ali"},
+            {"key": "prenom", "value": "Sami"}
+          ]
+        }
+      }
+    },
+    {
+      "name": "Reservations d'un client et vehicule par date de fin",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/requetes/reservations/client-vehicule?clientId=1&vehiculeId=1&dateDebut=2026-01-01&dateFin=2026-12-31",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "requetes", "reservations", "client-vehicule"],
+          "query": [
+            {"key": "clientId", "value": "1"},
+            {"key": "vehiculeId", "value": "1"},
+            {"key": "dateDebut", "value": "2026-01-01"},
+            {"key": "dateFin", "value": "2026-12-31"}
+          ]
+        }
+      }
+    },
+    {
+      "name": "Agences ayant un contrat superieur au montant",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/requetes/agences/contrat-superieur?montant=500",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "requetes", "agences", "contrat-superieur"],
+          "query": [{"key": "montant", "value": "500"}]
+        }
+      }
+    },
+    {
+      "name": "Vehicules disponibles par ville, categorie et periode",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/requetes/vehicules/disponibles?ville=Tunis&categorie=CITADINE&dateDebut=2026-12-15&dateFin=2026-12-20",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "requetes", "vehicules", "disponibles"],
+          "query": [
+            {"key": "ville", "value": "Tunis"},
+            {"key": "categorie", "value": "CITADINE"},
+            {"key": "dateDebut", "value": "2026-12-15"},
+            {"key": "dateFin", "value": "2026-12-20"}
+          ]
+        }
+      }
+    },
+    {
+      "name": "Chiffre d'affaires par agence",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/requetes/agences/chiffre-affaires",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "requetes", "agences", "chiffre-affaires"]
+        }
+      }
+    },
+    {
+      "name": "Contrats arrivant a echeance sous 48 heures",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/requetes/contrats/echeance?heures=48",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "requetes", "contrats", "echeance"],
+          "query": [{"key": "heures", "value": "48"}]
+        }
+      }
+    },
+    {
+      "name": "Top 5 des clients par nombre de reservations",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/requetes/reservations/top-clients",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "requetes", "reservations", "top-clients"]
+        }
+      }
+    }
+  ]
+}
