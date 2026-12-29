@@ -23,7 +23,7 @@ public class ContratEcheanceSchedulerService {
     private final IContratRepository contratRepository;
 
     // secondes minutes heures jour-du-mois mois jour-de-la-semaine
-    @Scheduled(cron = "0 0 7 * * MON-FRI")
+@Scheduled(cron = "0 0 7 * * MON-FRI")
     @Transactional(readOnly = true)
     public void identifierContratsArrivantAEcheance() {
         LocalDate aujourdhui = LocalDate.now();

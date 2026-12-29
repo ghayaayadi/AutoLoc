@@ -59,6 +59,8 @@ public class ContratServiceImpl implements IContratService {
         Contrat existant = getOrThrow(id);
         // pas de cascade dans l'entite : on supprime d'abord les paiements du contrat
         paiementRepository.deleteAll(existant.getPaiements());
+        // retirer le lien cote reservation avant de supprimer le contrat
+        existant.getReservation().setContrat(null);
         contratRepository.delete(existant);
     }
 

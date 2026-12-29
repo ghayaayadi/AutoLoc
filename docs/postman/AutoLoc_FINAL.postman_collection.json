@@ -847,6 +847,40 @@
           }
         },
         {
+          "name": "Preparation : agence",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Statut 201\", () => pm.response.to.have.status(201));",
+                  "pm.environment.set(\"prepAgenceId\", pm.response.json().idAgence);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/agences",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"nom\":\"Agence Prep\",\"ville\":\"Tunis\",\"adresse\":\"1 Rue de Test\",\"telephone\":\"71000000\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
           "name": "Preparation : vehicule",
           "event": [
             {
@@ -871,7 +905,7 @@
             "url": "{{baseUrl}}/api/vehicules",
             "body": {
               "mode": "raw",
-              "raw": "{\"immatriculation\":\"{{n}} TUN\",\"marque\":\"Peugeot\",\"modele\":\"208\",\"categorie\":\"CITADINE\",\"tarifJournalier\":85,\"statut\":\"DISPONIBLE\"}",
+              "raw": "{\"immatriculation\":\"{{n}} TUN\",\"marque\":\"Peugeot\",\"modele\":\"208\",\"categorie\":\"CITADINE\",\"tarifJournalier\":85,\"statut\":\"DISPONIBLE\",\"agenceId\":{{prepAgenceId}}}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -2238,6 +2272,34 @@
             "method": "DELETE",
             "header": [],
             "url": "{{baseUrl}}/api/agences/{{cAgence}}"
+          }
+        },
+        {
+          "name": "Paiement : creer (refuse 405)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Statut 405\", () => pm.response.to.have.status(405));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/paiements",
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
           }
         }
       ]
