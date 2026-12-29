@@ -37,7 +37,7 @@ public class VehiculeMapper {
                 vehicule.getStatut(),
                 vehicule.getAgence() == null ? null : vehicule.getAgence().getIdAgence(),
                 vehicule.getAgence() == null ? null : vehicule.getAgence().getNom(),
-                vehicule.getEquipements().stream().map(Equipement::getIdEquipement).collect(Collectors.toSet()));
+                vehicule.getEquipements().stream().map(e -> e.getIdEquipement()).collect(Collectors.toSet()));
     }
 
     private void apply(Vehicule vehicule, VehiculeRequest request, Agence agence, Set<Equipement> equipements) {

@@ -8,11 +8,13 @@ Pour chaque ressource (`/api/agences`, `/api/clients`, `/api/vehicules`) :
 |---|---|---|---|
 | GET /api/{ressource} | findAll() | 200 | — |
 | GET /api/{ressource}/{id} | findById(id) | 200 | 404 |
-| POST /api/{ressource} | create(entite) | 201 | 400 |
-| PUT /api/{ressource}/{id} | update(id, entite) | 200 | 400, 404 |
+| POST /api/{ressource} | create(dto) | 201 | 400 |
+| PUT /api/{ressource}/{id} | update(id, dto) | 200 | 400, 404 |
 | DELETE /api/{ressource}/{id} | deleteById(id) | 204 | 404 |
 
 ## B. Annotations Jackson
+
+Depuis l'Atelier 6, les endpoints renvoient des DTO ; ces annotations concernent les entites.
 
 | Association | Annotation | Justification |
 |---|---|---|

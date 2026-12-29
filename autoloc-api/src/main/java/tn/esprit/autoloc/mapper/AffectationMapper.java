@@ -58,7 +58,7 @@ public class AffectationMapper {
                 vehicule.getAgence() == null ? null : vehicule.getAgence().getIdAgence(),
                 vehicule.getAgence() == null ? null : vehicule.getAgence().getNom(),
                 vehicule.getEquipements().stream()
-                        .sorted(Comparator.comparing(Equipement::getIdEquipement))
+                        .sorted(Comparator.comparing((Equipement e) -> e.getIdEquipement()))
                         .map(equipementMapper::toResponse)
                         .toList(),
                 vehicule.getMaintenances().stream()
